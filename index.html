@@ -49,7 +49,7 @@
           </div>
           <div class="detail">
             <h3 class="detail-label">Hora</h3>
-            <span class="detail-value">8:00 a. m.</span>
+            <span class="detail-value">10:00 a. m.</span>
           </div>
           <div class="detail">
             <h3 class="detail-label">Lugar</h3>
@@ -77,6 +77,64 @@
             </div>
           </div>
           <p class="countdown-complete" id="countdownComplete" aria-live="polite" hidden>¡Ha llegado el día de nuestra graduación!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="program-section slide" aria-labelledby="programTitle" tabindex="-1">
+      <div class="program-content">
+        <h2 id="programTitle">Programa</h2>
+        <div class="program-card">
+          <ol class="program-list">
+          <li>
+            <time datetime="10:00">10:00 a. m.</time>
+            <span>Ingreso de egresados al auditorio de la Subsede Chua Cocani.</span>
+          </li>
+          <li>
+            <time datetime="10:50">10:50 a. m.</time>
+            <span>Ingreso del estandarte, relevamiento.</span>
+          </li>
+          <li>
+            <time datetime="11:00">11:00 a. m.</time>
+            <span>Entonación del Himno Nacional del Estado Plurinacional de Bolivia.</span>
+          </li>
+          <li>
+            <time datetime="11:10">11:10 a. m.</time>
+            <span>Palabras de bienvenida a cargo del Responsable de la Subsede Chua Cocani, Dr. Fernando Quispe Ballesteros.</span>
+          </li>
+          <li>
+            <time datetime="11:20">11:20 a. m.</time>
+            <span>Palabras de circunstancia a cargo del Honorable Alcalde Municipal de Chua Cocani, Lic. Jhonny Cuartite Charca.</span>
+          </li>
+          <li>
+            <time datetime="11:30">11:30 a. m.</time>
+            <span>Palabras de circunstancia a cargo de la Directora General Ejecutiva de la Escuela Nacional de Salud, Dra. Brenda Jael Avalos Morales.</span>
+          </li>
+          <li>
+            <time datetime="11:50">11:50 a. m.</time>
+            <span>Entrega de certificados de egreso.</span>
+          </li>
+          <li>
+            <time datetime="12:40">12:40 p. m.</time>
+            <span>Palabras de agradecimiento y entrega de reconocimientos a las autoridades por parte del representante del proceso 2024-2026 II, Marco Antonio Choque Blanco - Luis Fernando Chura Chambi.</span>
+          </li>
+          <li>
+            <time datetime="13:10">13:10 p. m.</time>
+            <span>Lectura de acta de clausura del proceso 2024-2026 II por parte de Asesoría Legal de la Escuela Nacional de Salud.</span>
+          </li>
+          <li>
+            <time datetime="13:30">13:30 p. m.</time>
+            <span>Palabras de clausura a cargo del Dr. Fernando Quispe Ballesteros.</span>
+          </li>
+          <li>
+            <time datetime="14:00">14:00 p. m.</time>
+            <span>Salida del estandarte.</span>
+          </li>
+          <li>
+            <time datetime="14:00">14:00 p. m.</time>
+            <span>Lema de despedida de la carrera de Enfermería y Estadística.</span>
+          </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -138,7 +196,7 @@
       var countdownHours = document.getElementById("countdownHours");
       var countdownMinutes = document.getElementById("countdownMinutes");
       var countdownSeconds = document.getElementById("countdownSeconds");
-      var countdownTarget = new Date("2026-12-28T08:00:00-04:00").getTime();
+      var countdownTarget = new Date("2026-12-28T10:00:00-04:00").getTime();
       var slideHistory = [];
       var current = 0;
       var closingIndex = slides.indexOf(closingSlide);

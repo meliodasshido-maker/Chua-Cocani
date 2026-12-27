@@ -444,6 +444,79 @@ h2 {
 .details .countdown-label { font-size: .9rem; }
 .details .countdown-complete { font-size: 1.4rem; }
 
+.program-section.slide.active {
+  display: block;
+  height: 100svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.program-content {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.program-card {
+  margin-top: 28px;
+  padding: clamp(24px, 4vw, 42px);
+  border: 4px solid transparent;
+  border-radius: 14px;
+  background: linear-gradient(140deg, var(--paper) 0%, var(--paper) 64%, rgba(240,216,149,.28) 100%) padding-box, var(--gold-metal) border-box;
+  box-shadow: inset 0 1px 0 rgba(247,251,252,.72), inset 0 -1px 0 rgba(143,108,50,.7), inset 0 0 0 1px var(--gold-light), 0 8px 18px rgba(31,31,22,.24);
+}
+
+.program-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: program;
+}
+
+.program-list li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(143,108,50,.45);
+  text-align: left;
+  counter-increment: program;
+}
+
+.program-list li:last-child {
+  border-bottom: 0;
+}
+
+.program-list li::before {
+  display: none;
+}
+
+.program-list time {
+  color: var(--gold-dark);
+  font-family: var(--font-roman);
+  font-size: clamp(.9rem, 1.8vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.program-list li > span {
+  color: var(--card-ink);
+  font-family: var(--font-reading);
+  font-size: clamp(.82rem, 1.5vw, .96rem);
+  line-height: 1.65;
+}
+
+.program-list strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--gold-dark);
+  font-weight: 700;
+}
+
 .courses-section { padding: 32px 20px; }
 
 .courses-section.slide.active {
@@ -742,6 +815,16 @@ h2,
   .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .student-caption { padding: 8px 9px; }
   .details { padding: 76px 18px 72px; }
+  .program-section { padding: 76px 18px 72px; }
+  .program-card { margin-top: 22px; padding: 22px 14px; }
+  .program-list { gap: 9px; }
+  .program-list li {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px 10px;
+  }
+  .program-list time { font-size: .78rem; }
+  .program-list li > span { font-size: .76rem; line-height: 1.55; }
   .event-details { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; }
   .countdown { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .details .countdown-label { font-size: .75rem; letter-spacing: .01em; }
