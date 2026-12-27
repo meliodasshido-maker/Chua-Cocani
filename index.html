@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3C444A">
+  <meta name="description" content="Invitación al acto de graduación de la Escuela Nacional de Salud.">
+  <title>Acto de graduación | Escuela Nacional de Salud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script src="miusic/musica-data.js"></script>
+  <audio id="backgroundMusic" autoplay muted loop preload="auto" playsinline aria-hidden="true"></audio>
+
+  <button class="back-button" id="backButton" type="button" aria-label="Volver a la pantalla anterior" hidden>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M19 12H5m0 0 7-7m-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Atrás</span>
+  </button>
+
+  <main id="slides" aria-label="Invitación al acto de graduación">
+    <section class="hero slide active" aria-label="Portada de la invitación" tabindex="0">
+      <div class="hero-content">
+        <div class="school-mark">
+          
+        </div>
+        <p class="eyebrow">INVITACIÓN ESPECIAL</p>
+        <p class="ceremony-subtitle">ACTO DE</p>
+        <div class="hero-title">
+          <h1>GRADUACIÓN</h1>
+        </div>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <p class="hero-subtitle">LA ESCUELA NACIONAL DE SALUD TIENE EL HONOR DE INVITAR A USTED A SER PARTE DE UN MOMENTO MUY ESPECIAL.</p>
+        <span class="hero-note">SU PRESENCIA ES IMPORTANTE PARA NOSOTROS</span>
+      </div>
+    </section>
+
+    <section class="details slide" aria-labelledby="eventTitle" tabindex="-1">
+      <div class="event-content">
+        <h2 id="eventTitle">Nuestra graduación</h2>
+        <div class="event-details">
+          <div class="detail">
+            <h3 class="detail-label">Fecha</h3>
+            <span class="detail-value">28 de diciembre de 2026</span>
+          </div>
+          <div class="detail">
+            <h3 class="detail-label">Hora</h3>
+            <span class="detail-value">8:00 a. m.</span>
+          </div>
+          <div class="detail">
+            <h3 class="detail-label">Lugar</h3>
+            <span class="detail-value">Chua Cocani</span>
+          </div>
+        </div>
+        <div class="countdown-block">
+          <p class="event-date">FALTAN</p>
+          <div class="countdown" id="countdown" role="timer" aria-label="Cuenta regresiva para el acto de graduación">
+            <div class="countdown-unit">
+              <span class="countdown-value" id="countdownDays">00</span>
+              <span class="countdown-label">Días</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-value" id="countdownHours">00</span>
+              <span class="countdown-label">Horas</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-value" id="countdownMinutes">00</span>
+              <span class="countdown-label">Minutos</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-value" id="countdownSeconds">00</span>
+              <span class="countdown-label">Segundos</span>
+            </div>
+          </div>
+          <p class="countdown-complete" id="countdownComplete" aria-live="polite" hidden>¡Ha llegado el día de nuestra graduación!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="courses-section slide" id="careerIndex" aria-labelledby="coursesTitle" tabindex="-1">
+      <div class="section-heading">
+        <h2 id="coursesTitle">Carreras</h2>
+        <p>Selecciona una carrera para conocer a sus egresados por paralelo.</p>
+      </div>
+      <div class="career-list" aria-label="Carreras graduandas">
+        <button class="career-button" type="button" data-slide-target="nursingSlide">
+          <span>Enfermería</span>
+          <small>Ver carrera <span aria-hidden="true">→</span></small>
+        </button>
+        <button class="career-button" type="button" data-slide-target="healthStatsSlide">
+          <span>Estadística de Salud</span>
+          <small>Ver carrera <span aria-hidden="true">→</span></small>
+        </button>
+      </div>
+      <button class="finish-careers-button" id="finishCareersButton" type="button">Muchas Gracias
+      </button>
+    </section>
+
+    <section class="career-slide slide" id="nursingSlide" aria-labelledby="nursingTitle" tabindex="-1">
+      <h2 id="nursingTitle">Enfermería</h2>
+      <div class="student-grid" data-career="Enfermería" role="list" aria-label="Estudiantes de Enfermería"></div>
+    </section>
+
+    <section class="career-slide slide" id="healthStatsSlide" aria-labelledby="healthStatsTitle" tabindex="-1">
+      <p class="section-kicker"></p>
+      <h2 id="healthStatsTitle">Estadística de Salud</h2>
+      <div class="student-grid" data-career="Estadística de Salud" role="list" aria-label="Estudiantes de Estadística de Salud"></div>
+    </section>
+
+    <footer class="closing slide" tabindex="-1">
+      <h2>“La ciencia nos dio el conocimiento y la vocación nos guiará en cada paso.”</h2>
+      <span>Escuela Nacional de Salud · Bolivia</span>
+    </footer>
+  </main>
+
+  <p class="slide-instruction" id="slideInstruction" aria-live="polite" aria-atomic="true">
+    Toca o haz clic en cualquier parte para continuar
+  </p>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+      var instruction = document.getElementById("slideInstruction");
+      var backgroundMusic = document.getElementById("backgroundMusic");
+      var backButton = document.getElementById("backButton");
+      var careerIndex = document.getElementById("careerIndex");
+      var finishCareersButton = document.getElementById("finishCareersButton");
+      var closingSlide = document.querySelector(".closing.slide");
+      var countdown = document.getElementById("countdown");
+      var countdownComplete = document.getElementById("countdownComplete");
+      var countdownDays = document.getElementById("countdownDays");
+      var countdownHours = document.getElementById("countdownHours");
+      var countdownMinutes = document.getElementById("countdownMinutes");
+      var countdownSeconds = document.getElementById("countdownSeconds");
+      var countdownTarget = new Date("2026-12-28T08:00:00-04:00").getTime();
+      var slideHistory = [];
+      var current = 0;
+      var closingIndex = slides.indexOf(closingSlide);
+      var graduateNames = {
+        "Enfermería": {
+          "E": [
+            "Apaza Quispe Luz Clara",
+            "Castañeta Villca Gabriela",
+            "Chambilla Yujra Limberth",
+            "Chana Martela Rosa Amanda",
+            "Choque Blanco Marco Antonio",
+            "Coarite Coarite Edith",
+            "Cutipa Condori Julia Marlene",
+            "Fernandez Loza Leyslabia",
+            "Huaycho Mayta Leydi",
+            "Machaca Apaza Nayely",
+            "Machaca Choque Zamanta",
+            "Mamani Condori Daniel",
+            "Mamani Mamani Luz Pamela",
+            "Mamani Nina Luz Jazmin",
+            "Mamani Paco Rocio",
+            "Mamani Perez Nilda",
+            "Mamani Silvestre Lisbeth",
+            "Mamani Vila Juan Carlos",
+            "Mamani Yapuchura Juan Carlos",
+            "Medrano Carvajal Rosa",
+            "Mendo Heredia Margarita",
+            "Mendoza Mamani Jhenny Magali",
+            "Paucara Gutierrez Silvia",
+            "Paye Choque Fernando",
+            "Poma Lopez Silvia",
+            "Quispe Acero Mariela",
+            "Quispe Castillo Rossy Catherine",
+            "Quispe Coyo Grover",
+            "Quispe Huanca Karina",
+            "Saire Vallejos Luz Maria",
+            "Sirpa Mamani Gustavo",
+            "Tallacahua Delgado Eddy Marcial",
+            "Torrez Gomez Mariela",
+            "Vargas Quispe Cezi Sandra"
+          ],
+          "F": [
+            "Alvarez Quispe Maribel",
+            "Apaza Chambi Nena",
+            "Aquice Choquehuanca Zulema",
+            "Canaza Mayta Limber",
+            "Cerdano Mendoza Deisy",
+            "Chino Tomas Evelin Rosalia",
+            "Chipana Tapia Iver Guillermo",
+            "Conde Ayllon Jhovanna",
+            "Conde Ayllon Olivia",
+            "Condori Chambilla Wilmer",
+            "Condori Pucho Kevin",
+            "Cordero Chuquimia Jorge Rodrigo",
+            "Diaz Cutile Cinthia Mariana",
+            "Esteban Bautista Celia",
+            "Gonzales Tapia Nayeli",
+            "Huanacu Calle Fernando Galy",
+            "Huayta Vega Lizbeth",
+            "Mamani Saca Jhoselin",
+            "Pereira Mamani Vladimir",
+            "Quequesana Tintaya Manuel",
+            "Quilla Huanca Ana Fernanda",
+            "Salas Arratia Manfred Mauricio",
+            "Tacachira Condori Oliver",
+            "Uscamayta Suxo Mayte"
+          ]
+        },
+        "Estadística de Salud": {
+          "D": [
+            "Chura Chambi Luis Fernando",
+            "Huanca Mamani Richar",
+            "Leaño Flores Daniela Karina",
+            "Mamani Callisaya Emer Noel",
+            "Valdez Caceres Shirley Aracely"
+          ]
+        }
+      };
+      var photoCatalog = {
+        "Enfermería": {
+          "E": {
+            "students": [
+              "img/ENFERMERÍA/PARALELO E/APAZA QUISPE LUZ CLARA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/CASTAÑETA VILLCA GABRIELA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/CHAMBILLA YUJRA LIMBERTH.jpeg",
+              "img/ENFERMERÍA/PARALELO E/CHANA MARTELA  ROSA AMANDA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/CHOQUE BLANCO MARCOA ANTONIO.jpeg",
+              "img/ENFERMERÍA/PARALELO E/COARITE COARITE EDITH.jpeg",
+              "img/ENFERMERÍA/PARALELO E/CUTIPA CONDORI JULIA MARLENE.jpeg",
+              "img/ENFERMERÍA/PARALELO E/FERNANDEZ LOZA LEYSLABIA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/HUAYCHO MAYTA LEYDI.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MACHACA APAZA NAYELI.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MACHACA CHOQUE ZAMANTA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MAMANI CONDORI DANIEL.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MAMANI MAMANI LUZ PAMELA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MAMANI NINA LUZ JAZMIN.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MAMANI PACO ROCIO.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MAMANI PEREZ NILDA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MAMANI SILVESTRE LISBETH.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MAMANI VILA JUAN CARLOS.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MAMANI YAPUCHURA JUAN CARLOS.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MEDRANO CARVAJAL ROSA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MENDO HEREDIA MARGARITA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/MENDOZA MAMANI YHENNY MAGALI.jpeg",
+              "img/ENFERMERÍA/PARALELO E/PAUCARA GUTIERREZ SILVIA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/PAYE CHOQUE FERNANDO.jpeg",
+              "img/ENFERMERÍA/PARALELO E/POMA LOPEZ SILVIA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/QUISPE ACERO MARIELA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/QUISPE CASTILLO ROSSY CATHERINE.jpeg",
+              "img/ENFERMERÍA/PARALELO E/QUISPE COYO GROVER.jpeg",
+              "img/ENFERMERÍA/PARALELO E/QUISPE HUANCA KARINA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/SAIRE VALLEJOS LUZ MARIA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/SIRPA MAMANI GUSTAVO.jpeg",
+              "img/ENFERMERÍA/PARALELO E/TALLACAHUA DELGADO EDDY MARCIAL.jpeg",
+              "img/ENFERMERÍA/PARALELO E/TORREZ GOMEZ MARIELA.jpeg",
+              "img/ENFERMERÍA/PARALELO E/VARGAS QUISPE CEZI SANDRA.jpeg"
+            ],
+            "group": "img/ENFERMERÍA/PARALELO E/Chua Cocani Paralelo E.jpg"
+          },
+          "F": {
+            "students": [
+              "img/ENFERMERÍA/PARALELO F/ALVAREZ QUISPE MARIBEL.jpeg",
+              "img/ENFERMERÍA/PARALELO F/APAZA CHAMBI NENA.jpeg",
+              null,
+              "img/ENFERMERÍA/PARALELO F/CANAZA MAYTA LIMBER.jpeg",
+              "img/ENFERMERÍA/PARALELO F/CERDANO MENDOZA DEYSI.jpeg",
+              "img/ENFERMERÍA/PARALELO F/CHINO TOMAS EVELIN ROSALIA.jpeg",
+              "img/ENFERMERÍA/PARALELO F/CHIPANA TAPIA IVER GUILLERMO.jpeg",
+              "img/ENFERMERÍA/PARALELO F/CONDE AYLLON JHOVANA.jpeg",
+              "img/ENFERMERÍA/PARALELO F/CONDE AYLLON OLIVIA.jpeg",
+              "img/ENFERMERÍA/PARALELO F/CONDORI CHAMBILLA WILMER.jpeg",
+              "img/ENFERMERÍA/PARALELO F/CONDORI PUCHO KEVIN.jpeg",
+              "img/ENFERMERÍA/PARALELO F/CORDERO CHUQUIMIA JORGE RODRIGO.jpeg",
+              "img/ENFERMERÍA/PARALELO F/DIAZ CUTILI CINTHIA MARIANA.jpeg",
+              "img/ENFERMERÍA/PARALELO F/ESTEBAN BAUTISTA CELIA.jpeg",
+              "img/ENFERMERÍA/PARALELO F/GONZALES TAPIA NAYELI.jpeg",
+              "img/ENFERMERÍA/PARALELO F/HUANACU CALLE FERNANDO GALY.jpeg",
+              null,
+              "img/ENFERMERÍA/PARALELO F/MAMANI SACA JHOSELIN.jpeg",
+              "img/ENFERMERÍA/PARALELO F/PEREIRA MAMANI VLADIMIR.jpeg",
+              "img/ENFERMERÍA/PARALELO F/QUEQUESANA TITAYA MANUEL.jpeg",
+              "img/ENFERMERÍA/PARALELO F/ANA FERNANDA  QUILLA HUANCA.jpeg",
+              "img/ENFERMERÍA/PARALELO F/SALAS ARRATIA MANFRED MAURICIO.jpeg",
+              "img/ENFERMERÍA/PARALELO F/TACACHIRA CONDORI OLIVER.jpeg",
+              "img/ENFERMERÍA/PARALELO F/USCAMAYTA SUXO MAYTE.jpeg"
+            ],
+            "group": "img/ENFERMERÍA/PARALELO F/Chua Cocani Paralelo F.jpg"
+          }
+        },
+        "Estadística de Salud": {
+          "D": {
+            "students": [
+              "img/ESTADITICA/LUIS FERNANDO CHURA CHAMBI.jpeg",
+              "img/ESTADITICA/RICHAR HUANCA MAMANI.jpeg",
+              "img/ESTADITICA/DANIELA KARINA LEAÑO FLORES.jpeg",
+              "img/ESTADITICA/EMER NOEL MAMANI CALLISAYA.jpeg",
+              "img/ESTADITICA/SHIRLEY ARACELY VALDEZ CACERES.jpeg"
+            ],
+            "group": "img/ESTADITICA/Estadistica de Salud subsede Chua-Cocachi paralelo D.jpg.jpeg"
+          }
+        }
+      };
+      Object.keys(graduateNames).forEach(function (career) {
+        Object.keys(graduateNames[career]).forEach(function (parallel) {
+          graduateNames[career][parallel].sort(function (first, second) {
+            var firstSurname = first.split(",")[0].trim().split(/\s+/)[0];
+            var secondSurname = second.split(",")[0].trim().split(/\s+/)[0];
+            return firstSurname.localeCompare(secondSurname, "es", { sensitivity: "base" });
+          });
+        });
+      });
+
+      var parallelCounts = Object.keys(graduateNames).reduce(function (counts, career) {
+        counts[career] = Object.keys(graduateNames[career]).map(function (parallel) {
+          return { name: parallel, count: graduateNames[career][parallel].length };
+        });
+        return counts;
+      }, {});
+
+      if (closingIndex < 0) throw new Error("No se encontró la pantalla final.");
+      if (!finishCareersButton) throw new Error("No se encontró el botón para finalizar las carreras.");
+      if (!backgroundMusic) throw new Error("No se encontró el reproductor de música.");
+      if (!window.musicData) throw new Error("No se encontraron los datos de la música.");
+      backgroundMusic.src = window.musicData;
+      backgroundMusic.load();
+      if (!countdown || !countdownComplete || !countdownDays || !countdownHours ||
+          !countdownMinutes || !countdownSeconds) {
+        throw new Error("No se encontró el contador de la graduación.");
+      }
+
+      function startBackgroundMusic(isUserGesture) {
+        if (isUserGesture) {
+          backgroundMusic.muted = false;
+        }
+
+        var playback = backgroundMusic.play();
+        if (!playback || typeof playback.then !== "function") return;
+
+        playback.then(function () {
+          backgroundMusic.muted = false;
+          backgroundMusic.volume = 1;
+        }, function (error) {
+          if (error.name === "NotAllowedError") {
+            backgroundMusic.muted = true;
+            var mutedPlayback = backgroundMusic.play();
+            if (mutedPlayback && typeof mutedPlayback.then === "function") {
+              mutedPlayback.catch(function () {});
+            }
+            return;
+          }
+
+          console.error("No se pudo reproducir la música de fondo.", error);
+          instruction.textContent = "No se pudo reproducir la música de fondo.";
+        });
+      }
+
+      backgroundMusic.addEventListener("error", function () {
+        console.error("No se pudo cargar miusic/musica.mp3.", backgroundMusic.error);
+        instruction.textContent = "No se pudo cargar la música de fondo.";
+      });
+
+      function updateCountdown() {
+        var remaining = countdownTarget - Date.now();
+        if (remaining <= 0) {
+          countdown.hidden = true;
+          countdownComplete.hidden = false;
+          window.clearInterval(countdownInterval);
+          return;
+        }
+
+        var days = Math.floor(remaining / 86400000);
+        var hours = Math.floor((remaining % 86400000) / 3600000);
+        var minutes = Math.floor((remaining % 3600000) / 60000);
+        var seconds = Math.floor((remaining % 60000) / 1000);
+        countdownDays.textContent = String(days).padStart(2, "0");
+        countdownHours.textContent = String(hours).padStart(2, "0");
+        countdownMinutes.textContent = String(minutes).padStart(2, "0");
+        countdownSeconds.textContent = String(seconds).padStart(2, "0");
+      }
+
+      var countdownInterval = window.setInterval(updateCountdown, 1000);
+      updateCountdown();
+
+      var imageIcon = '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="19" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="m9 34 10-10 7 7 5-5 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var userIcon = '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="17" r="9" fill="currentColor"/><path d="M8 41c1.5-9 7-14 16-14s14.5 5 16 14" fill="currentColor"/></svg>';
+
+      function createPhotoPlaceholder(label) {
+        var placeholder = document.createElement("div");
+        placeholder.className = "photo-placeholder";
+        placeholder.innerHTML = imageIcon;
+
+        var photoLabel = document.createElement("span");
+        photoLabel.textContent = label;
+        placeholder.appendChild(photoLabel);
+        return placeholder;
+      }
+
+      function createUserPlaceholder() {
+        var placeholder = document.createElement("div");
+        placeholder.className = "photo-placeholder user-placeholder";
+        placeholder.innerHTML = userIcon;
+        return placeholder;
+      }
+
+      function createPhotoImage(path, fallbackLabel) {
+        var image = document.createElement("img");
+        image.src = path;
+        image.alt = "";
+        image.loading = "lazy";
+        image.addEventListener("error", function () {
+          image.replaceWith(createPhotoPlaceholder(fallbackLabel));
+        });
+        return image;
+      }
+
+      function prepareParallelGroups() {
+        document.querySelectorAll(".career-slide").forEach(function (slide) {
+          var grid = slide.querySelector(".student-grid");
+          var career = grid && grid.dataset.career;
+          if (!career) throw new Error("No se encontró la lista de estudiantes para una carrera.");
+
+          var parallels = parallelCounts[career];
+          if (!parallels) return;
+
+          if (parallels.length === 1) {
+            var onlyParallel = parallels[0];
+            grid.dataset.count = String(onlyParallel.count);
+            grid.dataset.parallel = onlyParallel.name;
+            grid.setAttribute("aria-label", "Estudiantes de " + career + ", paralelo " + onlyParallel.name);
+            slide.dataset.singleParallel = onlyParallel.name;
+
+            var kicker = document.createElement("p");
+            kicker.className = "section-kicker";
+            kicker.textContent = "Paralelo " + onlyParallel.name;
+            slide.insertBefore(kicker, grid);
+            return;
+          }
+
+          slide.dataset.parallelPicker = "true";
+          var list = document.createElement("div");
+          list.className = "career-list parallel-list";
+          list.setAttribute("aria-label", "Paralelos de " + career);
+
+          parallels.forEach(function (parallel) {
+            var parallelSlide = document.createElement("section");
+            parallelSlide.className = "career-slide slide parallel-student-slide";
+            parallelSlide.id = slide.id + "-parallel-" + parallel.name.toLowerCase();
+            parallelSlide.setAttribute("aria-labelledby", parallelSlide.id + "-title");
+            parallelSlide.tabIndex = -1;
+
+            var title = document.createElement("h2");
+            title.id = parallelSlide.id + "-title";
+            title.textContent = career;
+
+            var kicker = document.createElement("p");
+            kicker.className = "section-kicker";
+            kicker.textContent = "Paralelo " + parallel.name;
+
+            var parallelGrid = document.createElement("div");
+            parallelGrid.className = "student-grid";
+            parallelGrid.dataset.career = career;
+            parallelGrid.dataset.parallel = parallel.name;
+            parallelGrid.dataset.count = String(parallel.count);
+            parallelGrid.setAttribute("role", "list");
+            parallelGrid.setAttribute("aria-label", "Estudiantes de " + career + ", paralelo " + parallel.name);
+
+            parallelSlide.append(title, kicker, parallelGrid);
+            closingSlide.parentNode.insertBefore(parallelSlide, closingSlide);
+
+            var button = document.createElement("button");
+            button.className = "career-button parallel-button";
+            button.type = "button";
+            button.dataset.parallel = parallel.name;
+            button.dataset.slideTarget = parallelSlide.id;
+
+            var buttonTitle = document.createElement("span");
+            buttonTitle.textContent = "Paralelo " + parallel.name;
+            var buttonDetails = document.createElement("small");
+            buttonDetails.append(document.createTextNode(parallel.count + " egresados "));
+            var arrow = document.createElement("span");
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.textContent = "→";
+            buttonDetails.appendChild(arrow);
+            button.append(buttonTitle, buttonDetails);
+            list.appendChild(button);
+          });
+
+          grid.replaceWith(list);
+        });
+      }
+
+      function populateStudentCards() {
+        document.querySelectorAll(".student-grid").forEach(function (grid) {
+          var career = grid.dataset.career;
+          if (!career) throw new Error("Falta el nombre de una carrera para sus estudiantes.");
+          var studentCount = Number(grid.dataset.count || 10);
+          var parallel = grid.dataset.parallel;
+
+          for (var index = 1; index <= studentCount; index++) {
+            var studentNumber = String(index).padStart(2, "0");
+            var graduateName = parallel && graduateNames[career]
+              ? graduateNames[career][parallel][index - 1]
+              : null;
+            if (parallel && graduateNames[career] && !graduateName) {
+              throw new Error("Falta el nombre del estudiante " + studentNumber + " de " + career + ", paralelo " + parallel + ".");
+            }
+
+            var card = document.createElement("article");
+            card.className = "student-card";
+            card.setAttribute("role", "listitem");
+
+            var photo = document.createElement("div");
+            photo.className = "student-photo";
+            photo.setAttribute("role", "img");
+            photo.setAttribute("aria-label", "Foto del estudiante " + studentNumber + " de " + career +
+              (parallel ? ", paralelo " + parallel : ""));
+            var parallelPhotos = photoCatalog[career] && photoCatalog[career][parallel];
+            var studentPhotoPath = parallelPhotos && parallelPhotos.students[index - 1];
+            photo.appendChild(studentPhotoPath
+              ? createPhotoImage(studentPhotoPath, "Foto por agregar")
+              : createUserPlaceholder());
+
+            var caption = document.createElement("div");
+            caption.className = "student-caption";
+            var number = document.createElement("span");
+            number.textContent = "Estudiante " + studentNumber;
+            var name = document.createElement("strong");
+            if (graduateName) {
+              name.textContent = graduateName.toLocaleUpperCase("es");
+              caption.appendChild(name);
+            } else {
+              name.textContent = "Nombre pendiente";
+              caption.append(number, name);
+            }
+
+            card.append(photo, caption);
+            grid.appendChild(card);
+          }
+        });
+      }
+
+      function appendGeneralPhotoSections() {
+        document.querySelectorAll(".career-slide").forEach(function (slide) {
+          if (slide.dataset.parallelPicker === "true") return;
+
+          var grid = slide.querySelector(".student-grid");
+          var career = grid && grid.dataset.career;
+          var parallel = grid && grid.dataset.parallel;
+          if (!career) throw new Error("No se encontró la lista de estudiantes para una carrera.");
+
+          var section = document.createElement("section");
+          section.className = "career-group-section";
+
+          var heading = document.createElement("h3");
+          heading.className = "career-group-title";
+          heading.textContent = "Foto grupal";
+
+          var photo = document.createElement("div");
+          photo.className = "group-photo career-group-photo";
+          photo.setAttribute("role", "img");
+          photo.setAttribute("aria-label", "Foto grupal de todos los graduandos");
+
+          var parallelPhotos = photoCatalog[career] && photoCatalog[career][parallel];
+          var groupPhotoPath = parallelPhotos && parallelPhotos.group;
+          photo.appendChild(groupPhotoPath
+            ? createPhotoImage(groupPhotoPath, "Foto grupal pendiente de agregar")
+            : createPhotoPlaceholder("Foto grupal pendiente de agregar"));
+
+          section.append(heading, photo);
+          slide.appendChild(section);
+        });
+      }
+
+      function updateInstruction() {
+        var activeSlide = slides[current];
+        instruction.hidden = activeSlide === careerIndex;
+
+        var instructionText = "Toca o haz clic en cualquier parte para continuar";
+        if (activeSlide.classList.contains("parallel-student-slide")) {
+          instructionText = "Pulsa Atrás para volver a paralelos";
+        } else if (activeSlide.dataset.parallelPicker === "true") {
+          instructionText = "Selecciona un paralelo para ver sus egresados";
+        } else if (activeSlide.classList.contains("career-slide")) {
+          instructionText = "Pulsa Atrás para volver a carreras";
+        } else if (current === slides.length - 1) {
+          instructionText = "Toca o haz clic para volver al inicio";
+        }
+
+        instruction.textContent = instructionText;
+      }
+
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        backButton.hidden = current === 0;
+        slides.forEach(function (slide, slideIndex) {
+          var isActive = slideIndex === current;
+          slide.classList.toggle("active", isActive);
+          slide.setAttribute("aria-hidden", String(!isActive));
+          slide.tabIndex = isActive ? 0 : -1;
+        });
+        updateInstruction();
+      }
+
+      function goForward() {
+        if (slides[current] === careerIndex) {
+          window.alert("Escoja una carrera para continuar.");
+          return;
+        }
+        if (slides[current].classList.contains("career-slide")) return;
+        goToSlide(current + 1);
+      }
+
+      function goToSlide(index) {
+        slideHistory.push(current);
+        if (slideHistory.length > 50) slideHistory.shift();
+        showSlide(index);
+      }
+
+      function goBack() {
+        showSlide(slideHistory.length ? slideHistory.pop() : current - 1);
+      }
+
+      document.addEventListener("click", function () {
+        startBackgroundMusic(true);
+        goForward();
+      });
+
+      backButton.addEventListener("click", function (event) {
+        event.stopPropagation();
+        startBackgroundMusic(true);
+        goBack();
+      });
+
+      finishCareersButton.addEventListener("click", function (event) {
+        event.stopPropagation();
+        startBackgroundMusic(true);
+        goToSlide(closingIndex);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if ((event.key === " " || event.key === "Enter") &&
+            (backButton.contains(event.target) || finishCareersButton.contains(event.target) ||
+              event.target.closest(".career-button"))) return;
+
+        if (event.key === "ArrowRight" || event.key === " " || event.key === "Enter") {
+          event.preventDefault();
+          startBackgroundMusic(true);
+          goForward();
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          startBackgroundMusic(true);
+          goBack();
+        }
+      });
+
+      document.querySelectorAll(".career-button").forEach(function (button) {
+        button.addEventListener("click", function (event) {
+          event.stopPropagation();
+          startBackgroundMusic(true);
+          var targetSlide = document.getElementById(button.dataset.slideTarget);
+          var targetIndex = slides.indexOf(targetSlide);
+          if (!targetSlide || targetIndex < 0) {
+            throw new Error("No se encontró la pantalla de la carrera seleccionada.");
+          }
+          goToSlide(targetIndex);
+          targetSlide.focus();
+        });
+      });
+
+      prepareParallelGroups();
+      slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+      closingIndex = slides.indexOf(closingSlide);
+      if (closingIndex < 0) throw new Error("No se encontró la pantalla final.");
+
+      document.querySelectorAll(".parallel-button").forEach(function (button) {
+        button.addEventListener("click", function (event) {
+          event.stopPropagation();
+          startBackgroundMusic(true);
+          var targetSlide = document.getElementById(button.dataset.slideTarget);
+          var targetIndex = slides.indexOf(targetSlide);
+          if (!targetSlide || targetIndex < 0) {
+            throw new Error("No se encontró la lista de estudiantes del paralelo seleccionado.");
+          }
+          goToSlide(targetIndex);
+          targetSlide.focus();
+        });
+      });
+
+      populateStudentCards();
+      appendGeneralPhotoSections();
+      showSlide(0);
+      startBackgroundMusic();
+    }());
+  </script>
+</body>
+</html>
